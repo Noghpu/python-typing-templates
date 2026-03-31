@@ -1,0 +1,111 @@
+target-version = "py313"
+line-length = 88
+
+[lint]
+preview = true
+
+select = ['ALL']
+
+ignore = [
+  "ASYNC105", # trio-only, no asyncio equivalent
+  "ASYNC115", # trio/anyio checkpoint, no asyncio equivalent
+  "ASYNC116", # trio/anyio sleep_forever, no asyncio equivalent
+  "ASYNC212", # suggests httpx.AsyncClient, httpx is third-party
+  "ASYNC230", # blocking-open-call-in-async-function
+  "ASYNC240", # blocking-path-method-in-async-function
+  "BLE001",   # blank-exceptions
+  "C90",      # mccabe complexity
+  "COM812",   # missing-trailing-comma
+  "COM819",   # prohibited-trailing-comma
+  "CPY001",   # missing-copyright-notice
+  "D",        # docs
+  "D1",       # undocumented-public
+  "D203",     # one-blank-line-before-class
+  "D212",     # multi-line-summary-first-line
+  "D213",     # multi-line-summary-second-line
+  "D401",     # imparative-mood
+  "DOC",      # docs
+  "E111",     # indentation-with-invalid-multiple
+  "E114",     # indentation-with-invalid-multiple-comment
+  "E117",     # over-indented
+  "G004",     # f-string in logging
+  "ISC001",   # single-line-implicit-string-concatenation
+  "PLC2701",  # private import from external
+  "PLR0",     # too-many-...
+  "PLR2004",  # magic-number-comparison
+  "RET504",   # assignment before return
+  "RET505",   # no else after return in if
+  "RET508",   # no elif after return/break
+  "S101",     # assert
+  "S301",     # suspicious-pickle-usage
+  "S303",     # suspicious-insecure-hash-usage
+  "S304",     # suspicious-insecure-cipher-usage
+  "S305",     # suspicious-insecure-cipher-mode-usage
+  "S308",     # suspicious-mark-safe-usage
+  "S313",     # suspicious-xmlc-element-tree-usage
+  "S314",     # suspicious-xml-element-tree-usage
+  "S315",     # suspicious-xml-expat-reader-usage
+  "S316",     # suspicious-xml-expat-builder-usage
+  "S317",     # suspicious-xml-sax-usage
+  "S318",     # suspicious-xml-mini-dom-usage
+  "S319",     # suspicious-xml-pull-dom-usage
+  "S323",     # suspicious-unverified-context-usage
+  "S324",     # hashlib-insecure-hash-function
+  "S404",     # subprocess-insecure
+  "S501",     # request-with-no-cert-validation
+  "S502",     # ssl-insecure-version
+  "S506",     # unsafe-yaml-load
+  "S507",     # ssh-no-host-key-verification
+  "S601",     # paramiko-call
+  "S603",     # subprocess input validation
+  "S608",     # f-string SQL injection
+  "S610",     # django-extra
+  "S611",     # django-raw-sql
+  "S701",     # jinja2-autoescape-false
+  "S702",     # mako-templates
+  "S704",     # unsafe-markup-use
+  "SIM105",   # suppressible-exception
+  "TD",       # todos
+  "TRY003",   # raise-vanilla-args
+  "W191",     # tab-indentation
+  'E731',     # lambda-assignment
+  'EM101',    # raw-string-in-exception
+  'EM102',    # f-string-in-exception
+  'EM103',    # dot-format-in-exception
+  'FBT001',   # no positional boolean, detected via type hint
+  'FBT002',   # no positional boolean, detected via default value
+  'FBT003',   # no positional boolean in call
+  'FIX',      # fix-me
+  'SLF001',   # use of private member
+]
+fixable = ["ALL"]
+unfixable = []
+
+# Promote commonly-safe "unsafe" fixes to auto-apply
+extend-safe-fixes = [
+  "F401",    # unused imports
+  "TCH",     # TYPE_CHECKING block moves
+  "UP",      # pyupgrade modernization
+  "B006",    # mutable default args
+  "EM",      # exception messages
+  "RUF013",  # implicit Optional
+  "TID252",  # relative imports → absolute
+  "PLR6201", # use sets for membership check
+  "RUF038",  # use Literal[...]|bool
+  "ERA001",  # commented code
+  "ARG005",  # unused arg in lambda
+]
+
+[lint.per-file-ignores]
+"tests/*" = ["S101", "ARG", "ANN", "TID252"]
+"__init__.py" = ["F401"]
+
+
+[lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[lint.flake8-comprehensions]
+allow-dict-calls-with-keyword-arguments = true
+
+[lint.flake8-annotations]
+allow-star-arg-any = true

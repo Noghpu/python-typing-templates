@@ -1,0 +1,9 @@
+[environment]
+python-version = "3.13"
+
+[src]
+include = ["src", "packages/*/src"]
+
+[analysis]
+# Treat plotly/networkx as Any — no typings/ directory needed
+replace-imports-with-any = ["plotly.**", "networkx.**"]

@@ -1,0 +1,36 @@
+project-includes = ["src", "packages/utils/src", "packages/data_manager/src"]
+project-excludes = [
+  ".bzr",
+  ".direnv",
+  ".eggs",
+  ".git",
+  ".git-rewrite",
+  ".hg",
+  ".mypy_cache",
+  ".nox",
+  ".pants.d",
+  ".pytype",
+  ".ruff_cache",
+  ".svn",
+  ".tox",
+  ".venv",
+  "__pypackages__",
+  "_build",
+  "buck-out",
+  "build",
+  "dist",
+  "node_modules",
+  '**/node_modules',
+  '**/__pycache__',
+  '**/venv/**/*',
+  '**/.[!/.]*/**/*',
+]
+infer-with-first-use = false
+disable-project-excludes-heuristics = true
+replace-imports-with-any = ["networkx.*", "plotly.*"]
+
+[[sub-config]]
+matches = "src"
+
+[[sub-config]]
+matches = "packages"

@@ -1,0 +1,20 @@
+{
+  "pythonVersion": "3.13",
+  "include": ["src", "packages/*/src"],
+
+  "reportMissingImports": false,
+  "reportUndefinedVariable": false,
+  "reportUnusedImport": false,
+  "reportUnusedVariable": false,
+  "reportDuplicateImport": false,
+  "reportWildcardImportFromLibrary": false,
+  "reportUnsupportedDunderAll": false,
+  "reportInvalidStringEscapeSequence": false,
+  "reportImplicitStringConcatenation": false,
+  "reportMissingTypeStubs": false,
+  "reportExplicitAny": false,
+  "reportUnusedCallResult": false,
+
+  "reportAny": false,
+  "reportUnknownMemberType": false
+}
